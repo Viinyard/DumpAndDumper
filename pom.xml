@@ -5,11 +5,11 @@
   
   <modelVersion>4.0.0</modelVersion>
   <groupId>dev.vinyard.dumpanddumper</groupId>
-  <artifactId>dumpanddumper</artifactId>
+  <artifactId>dump-and-dumper</artifactId>
   <version>1.0</version>
   <packaging>pom</packaging>
 
-  <name>${project.groupId}:${project.artifactId}</name>
+  <name>${project.artifactId}</name>
   <description>Dump and Dumper is a plugin to dump and restore database and store dumps in your local or external mvn repository</description>
   <url>https://github.com/Viinyard/dumpanddumper/tree/master</url>
 
@@ -42,10 +42,15 @@
     <spring-boot-dependencies.version>4.0.0</spring-boot-dependencies.version>
     <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
     <commons-exec.version>1.6.0</commons-exec.version>
+    <pf4j.version>3.15.0</pf4j.version>
+    <spring-boot-maven-plugin.version>4.0.5</spring-boot-maven-plugin.version>
   </properties>
   
   <modules>
-    <module>dumper</module>
+    <module>dumper-spring-boot-core</module>
+    <module>dumper-spring-boot-autoconfigure</module>
+    <module>dumper-springboot-starter</module>
+    <module>dumper-maven-plugin</module>
   </modules>
 
   <dependencyManagement>
@@ -56,6 +61,13 @@
         <type>pom</type>
         <version>${spring-boot-dependencies.version}</version>
         <scope>import</scope>
+      </dependency>
+
+      <!-- Source: https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-lang3</artifactId>
+        <version>3.20.0</version>
       </dependency>
 
       <dependency>
@@ -78,6 +90,13 @@
             <target>${java.version}</target>
           </configuration>
           <version>${maven-compiler-plugin.version}</version>
+        </plugin>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-maven-plugin -->
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+          <version>${spring-boot-dependencies.version}</version>
         </plugin>
       </plugins>
     </pluginManagement>

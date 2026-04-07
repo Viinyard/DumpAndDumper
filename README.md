@@ -1,0 +1,263 @@
+# 🗃️ Dump And Dumper
+
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+[![Java](https://img.shields.io/badge/Java-17+-orange.svg)](https://openjdk.org/)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0-green.svg)](https://spring.io/projects/spring-boot)
+[![Maven](https://img.shields.io/badge/Maven-3.3.9+-red.svg)](https://maven.apache.org/)
+
+**Dump And Dumper** est un outil permettant de **dumper** et **restaurer** des bases de données, et de stocker les dumps dans votre repository Maven local ou distant sous forme d'artefacts versionnés.
+
+> 🐘 **Actuellement, seul PostgreSQL est pris en charge.**
+
+---
+
+## 📋 Table des matières
+
+- [Fonctionnalités](#-fonctionnalités)
+- [Architecture](#-architecture)
+- [Prérequis](#-prérequis)
+- [Installation](#-installation)
+  - [Spring Boot Starter](#spring-boot-starter)
+  - [Maven Plugin](#maven-plugin)
+- [Configuration](#%EF%B8%8F-configuration)
+  - [Propriétés PostgreSQL](#propriétés-postgresql)
+- [Utilisation](#-utilisation)
+  - [Spring Boot Starter](#utilisation-du-starter)
+  - [Maven Plugin – Dump](#maven-plugin--générer-un-dump)
+  - [Maven Plugin – Restore](#maven-plugin--restaurer-un-dump)
+- [Modules](#-modules)
+- [Build](#-build)
+- [Licence](#-licence)
+
+---
+
+## ✨ Fonctionnalités
+
+- 🐘 **Dump PostgreSQL** — Exécute `pg_dumpall` avec une API fluide et configurable
+- 📦 **Artefact Maven** — Génère le dump sous forme d'artefact Maven versionné (numéro de version du `pom.xml`)
+- 🔄 **Restauration versionnée** — Restaure une base de données à partir d'un dump versionné stocké dans un repository Maven
+- ⚙️ **Spring Boot Starter** — Auto-configuration pour une intégration transparente dans vos applications Spring Boot
+- ⏱️ **Timeout configurable** — Possibilité de définir un délai d'expiration pour les commandes de dump
+- 🔧 **Extensible** — Architecture basée sur le pattern *Template Method*, prête à supporter d'autres SGBD
+
+---
+
+## 🏗️ Architecture
+
+Le projet est organisé en **4 modules Maven** :
+
+```
+dump-and-dumper (parent)
+├── dumper-spring-boot-core          # Logique métier (CommandService, DumpService, PostgreSQLService)
+├── dumper-spring-boot-autoconfigure # Auto-configuration Spring Boot
+├── dumper-springboot-starter        # Starter Spring Boot (dépendance unique à ajouter)
+└── dumper-maven-plugin              # Plugin Maven pour dump/restore via le cycle de vie Maven
+```
+
+### Diagramme de dépendances
+
+```
+dumper-springboot-starter
+├── dumper-spring-boot-autoconfigure
+│   └── dumper-spring-boot-core
+│       ├── commons-exec
+│       ├── commons-lang3
+│       └── pf4j
+└── spring-boot-starter
+```
+
+---
+
+## 📌 Prérequis
+
+- **Java 17** ou supérieur
+- **Maven 3.3.9** ou supérieur
+- **PostgreSQL** — L'utilitaire `pg_dumpall` (et `psql` pour la restauration) doit être accessible dans le `PATH`
+
+---
+
+## 📥 Installation
+
+### Spring Boot Starter
+
+Ajoutez la dépendance suivante dans le `pom.xml` de votre projet Spring Boot :
+
+```xml
+<dependency>
+    <groupId>dev.vinyard.dumpanddumper.starter</groupId>
+    <artifactId>dumper-springboot-starter</artifactId>
+    <version>1.0</version>
+</dependency>
+```
+
+Le starter inclut automatiquement le module core et l'auto-configuration. Les beans `CommandService`, `PostgreSQLProperties` et `PostgreSQLService` sont automatiquement enregistrés dans le contexte Spring.
+
+### Maven Plugin
+
+Ajoutez le plugin dans la section `<build>` de votre `pom.xml` :
+
+```xml
+<build>
+    <plugins>
+        <plugin>
+            <groupId>dev.vinyard.dumpanddumper</groupId>
+            <artifactId>dumper-maven-plugin</artifactId>
+            <version>1.0</version>
+        </plugin>
+    </plugins>
+</build>
+```
+
+---
+
+## ⚙️ Configuration
+
+### Propriétés PostgreSQL
+
+La classe `PostgreSQLProperties` expose les propriétés suivantes, qui correspondent aux options de `pg_dumpall` :
+
+| Propriété         | Type       | Défaut        | Description                                              |
+|-------------------|------------|---------------|----------------------------------------------------------|
+| `host`            | `String`   | `localhost`   | Hôte du serveur PostgreSQL                               |
+| `port`            | `int`      | `5432`        | Port du serveur PostgreSQL                               |
+| `username`        | `String`   | `postgres`    | Nom d'utilisateur PostgreSQL                             |
+| `password`        | `String`   | `postgres`    | Mot de passe (transmis via `PGPASSWORD`)                 |
+| `outputFile`      | `String`   | `dump.bak`    | Chemin du fichier de sortie du dump                      |
+| `timeout`         | `Duration` | `null`        | Durée maximale avant l'arrêt forcé de la commande        |
+| `globalsOnly`     | `boolean`  | `false`       | Dumper uniquement les objets globaux (rôles, tablespaces)|
+| `rolesOnly`       | `boolean`  | `false`       | Dumper uniquement les rôles                              |
+| `tablespacesOnly` | `boolean`  | `false`       | Dumper uniquement les tablespaces                        |
+| `noPrivileges`    | `boolean`  | `false`       | Ne pas dumper les privilèges (GRANT/REVOKE)              |
+| `noOwner`         | `boolean`  | `false`       | Ne pas dumper les propriétaires (ALTER OWNER)             |
+| `clean`           | `boolean`  | `false`       | Ajouter des commandes DROP avant les CREATE              |
+| `ifExists`        | `boolean`  | `false`       | Utiliser IF EXISTS lors des suppressions                 |
+| `inserts`         | `boolean`  | `false`       | Dumper les données en INSERT au lieu de COPY             |
+| `extraArgs`       | `String[]` | `{}`          | Arguments supplémentaires bruts pour `pg_dumpall`        |
+
+---
+
+## 🚀 Utilisation
+
+### Utilisation du Starter
+
+Avec le starter Spring Boot, les beans sont auto-configurés. Vous pouvez injecter `PostgreSQLService` directement :
+
+```java
+@Service
+public class MyBackupService {
+
+    private final PostgreSQLService postgreSQLService;
+
+    public MyBackupService(PostgreSQLService postgreSQLService) {
+        this.postgreSQLService = postgreSQLService;
+    }
+
+    public void backup() throws IOException {
+        CommandService.CommandResult result = postgreSQLService.dump();
+
+        if (result.exitCode() == 0) {
+            System.out.println("Dump réussi !");
+            System.out.println(result.stdout());
+        } else {
+            System.err.println("Erreur : " + result.stderr());
+        }
+    }
+}
+```
+
+Vous pouvez également fournir votre propre bean `PostgreSQLProperties` pour personnaliser la configuration :
+
+```java
+@Configuration
+public class DumpConfig {
+
+    @Bean
+    public PostgreSQLProperties postgresProperties() {
+        PostgreSQLProperties props = new PostgreSQLProperties();
+        props.setHost("db.example.com");
+        props.setPort(5432);
+        props.setUsername("admin");
+        props.setPassword("secret");
+        props.setOutputFile("backup.sql");
+        props.setClean(true);
+        props.setIfExists(true);
+        return props;
+    }
+}
+```
+
+### Maven Plugin – Générer un dump
+
+Le plugin Maven permet de générer un dump de votre base PostgreSQL et de le packager comme **artefact Maven versionné**. Le numéro de version est celui défini dans le `pom.xml` du projet.
+
+```bash
+mvn dev.vinyard.dumpanddumper:dumper-maven-plugin:dump
+```
+
+Cela produit un artefact avec les coordonnées Maven de votre projet, permettant de le déployer dans un repository :
+
+```bash
+mvn deploy
+```
+
+Le dump est ainsi versionné (ex: `1.0`, `1.1-SNAPSHOT`, `2.0`) et peut être récupéré par n'importe quel projet ayant accès au repository.
+
+### Maven Plugin – Restaurer un dump
+
+Pour restaurer une base de données à partir d'un dump versionné :
+
+```bash
+mvn dev.vinyard.dumpanddumper:dumper-maven-plugin:restore
+```
+
+Le plugin résout l'artefact du dump depuis votre repository Maven (local ou distant) en utilisant le numéro de version spécifié, puis exécute la restauration sur la base cible.
+
+---
+
+## 📦 Modules
+
+| Module                               | Description                                                                 |
+|--------------------------------------|-----------------------------------------------------------------------------|
+| `dumper-spring-boot-core`            | Cœur du projet : `CommandService`, `DumpService`, `PostgreSQLService`, `ArgumentBuilder` |
+| `dumper-spring-boot-autoconfigure`   | Auto-configuration Spring Boot pour l'enregistrement automatique des beans  |
+| `dumper-springboot-starter`          | Starter Spring Boot — dépendance unique à ajouter dans vos projets          |
+| `dumper-maven-plugin`                | Plugin Maven pour le dump et la restauration via le cycle de vie Maven      |
+
+---
+
+## 🔨 Build
+
+```bash
+# Cloner le projet
+git clone https://github.com/Viinyard/DumpAndDumper.git
+cd DumpAndDumper
+
+# Compiler l'ensemble des modules
+mvn clean install
+
+# Lancer les tests d'intégration du plugin Maven
+mvn clean verify -P run-its -pl dumper-maven-plugin
+```
+
+---
+
+## 🗺️ Roadmap
+
+- [ ] Support de **MySQL / MariaDB**
+- [ ] Support de **MongoDB**
+- [ ] Goal Maven `restore` pour la restauration automatique
+- [ ] Configuration via `application.yml` / `application.properties` pour le starter
+- [ ] Plugin Gradle
+
+---
+
+## 📄 Licence
+
+Ce projet est distribué sous la licence **Apache 2.0**. Voir le fichier [LICENSE](dumper-springboot-starter/src/main/resources/META-INF/LICENSE) pour plus de détails.
+
+---
+
+<p align="center">
+  Made with ❤️ by <a href="https://vinyard.dev">Vinyard</a>
+</p>
+

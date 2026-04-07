@@ -1,22 +1,23 @@
-package dev.vinyard.dumpanddumper.dumper;
+package dev.vinyard.dumpanddumper.core.postgres;
 
 import lombok.Getter;
 import lombok.Setter;
-import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 
+/**
+ * Configuration properties for the PostgreSQL {@code pg_dumpall} command.
+ *
+ * <p>Each property maps to a {@code pg_dumpall} command-line option or
+ * environment variable. Sensible defaults are provided so that only the
+ * properties relevant to a specific deployment need to be overridden.</p>
+ *
+ * @author vinyard
+ * @see PostgreSQLService
+ */
 @Getter
 @Setter
-@Component
-@ConfigurationProperties(prefix = "dumper.postgres")
-public class DumperPostgresProperties {
-
-    /**
-     * Path to the pg_dumpall executable.
-     */
-    private String executable = "pg_dumpall";
+public class PostgreSQLProperties {
 
     /**
      * PostgreSQL server host.
@@ -31,22 +32,22 @@ public class DumperPostgresProperties {
     /**
      * PostgreSQL username.
      */
-    private String username;
+    private String username = "postgres";
 
     /**
      * PostgreSQL password (passed via PGPASSWORD environment variable).
      */
-    private String password;
+    private String password = "postgres";
 
     /**
      * Output file path for the dump.
      */
-    private String outputFile;
+    private String outputFile = "dump.bak";
 
     /**
      * Maximum duration before the command is killed.
      */
-    private Duration timeout = Duration.ofHours(1);
+    private Duration timeout;
 
     /**
      * Dump only global objects (roles and tablespaces), no databases.
