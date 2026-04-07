@@ -7,6 +7,7 @@
   <groupId>dev.vinyard.dumpanddumper</groupId>
   <artifactId>dumpanddumper</artifactId>
   <version>1.0</version>
+  <packaging>pom</packaging>
 
   <name>${project.groupId}:${project.artifactId}</name>
   <description>Dump and Dumper is a plugin to dump and restore database and store dumps in your local or external mvn repository</description>
@@ -41,6 +42,10 @@
     <spring-boot-dependencies.version>4.0.0</spring-boot-dependencies.version>
     <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
   </properties>
+  
+  <modules>
+    <module>dumper</module>
+  </modules>
 
   <dependencyManagement>
     <dependencies>
