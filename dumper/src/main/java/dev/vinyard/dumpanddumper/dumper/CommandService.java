@@ -12,6 +12,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Map;
 
 @Slf4j
 @Service
@@ -20,6 +21,10 @@ public class CommandService {
     public record CommandResult(int exitCode, String stdout, String stderr, boolean timedOut) {}
 
     public CommandResult run(Duration timeout, String executable, String... args) throws IOException {
+        return run(timeout, null, executable, args);
+    }
+
+    public CommandResult run(Duration timeout, Map<String, String> environment, String executable, String... args) throws IOException {
         CommandLine cmd = new CommandLine(executable);
         cmd.addArguments(args, false);
 
@@ -35,7 +40,7 @@ public class CommandService {
 
         int exitCode;
         try {
-            exitCode = executor.execute(cmd);
+            exitCode = environment != null ? executor.execute(cmd, environment) : executor.execute(cmd);
         } catch (ExecuteException e) {
             exitCode = e.getExitValue();
         }
