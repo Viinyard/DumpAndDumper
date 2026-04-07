@@ -41,6 +41,7 @@
 
     <spring-boot-dependencies.version>4.0.0</spring-boot-dependencies.version>
     <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
+    <commons-exec.version>1.6.0</commons-exec.version>
   </properties>
   
   <modules>
@@ -55,6 +56,12 @@
         <type>pom</type>
         <version>${spring-boot-dependencies.version}</version>
         <scope>import</scope>
+      </dependency>
+
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-exec</artifactId>
+        <version>${commons-exec.version}</version>
       </dependency>
     </dependencies>
   </dependencyManagement>

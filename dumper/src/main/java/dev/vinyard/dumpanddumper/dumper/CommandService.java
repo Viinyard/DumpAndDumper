@@ -1,53 +1,50 @@
 package dev.vinyard.dumpanddumper.dumper;
 
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.exec.CommandLine;
+import org.apache.commons.exec.DefaultExecutor;
+import org.apache.commons.exec.ExecuteException;
+import org.apache.commons.exec.ExecuteWatchdog;
+import org.apache.commons.exec.PumpStreamHandler;
 import org.springframework.stereotype.Service;
 
-import java.io.BufferedReader;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
-import java.util.List;
 
 @Slf4j
 @Service
 public class CommandService {
-    
-    public record CommandResult(int exitCode, String stdout, String stderr) {}
-    
-    public CommandResult run(String... commands) throws IOException, InterruptedException {
-        ProcessBuilder processBuilder = new ProcessBuilder(commands);
-        
-        Process process = processBuilder.start();
-        
-        StringBuilder out = new StringBuilder();
-        StringBuilder err = new StringBuilder();
-        
-        Thread outThread = new Thread(() -> readStream(process.getInputStream(), out));
-        Thread errThread = new Thread(() -> readStream(process.getErrorStream(), err));
-        
-        outThread.start();
-        errThread.start();
-        
-        int exitCode = process.waitFor();
-        
-        outThread.join();
-        errThread.join();
-        
-        return new CommandResult(exitCode, out.toString(), err.toString());
-        
-    }
-    
-    private void readStream(InputStream inputStream, StringBuilder stringBuilder) {
-        try (BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(inputStream, StandardCharsets.UTF_8))) {
-            String line;
-            
-            while ((line = bufferedReader.readLine()) != null)
-                stringBuilder.append(line).append(System.lineSeparator());
-        } catch (IOException e) {
-            log.error("Error reading process stream", e);
+
+    public record CommandResult(int exitCode, String stdout, String stderr, boolean timedOut) {}
+
+    public CommandResult run(Duration timeout, String executable, String... args) throws IOException {
+        CommandLine cmd = new CommandLine(executable);
+        cmd.addArguments(args, false);
+
+        ByteArrayOutputStream stdout = new ByteArrayOutputStream();
+        ByteArrayOutputStream stderr = new ByteArrayOutputStream();
+        PumpStreamHandler streamHandler = new PumpStreamHandler(stdout, stderr);
+
+        DefaultExecutor executor = DefaultExecutor.builder().get();
+        executor.setStreamHandler(streamHandler);
+
+        ExecuteWatchdog watchdog = ExecuteWatchdog.builder().setTimeout(timeout).get();
+        executor.setWatchdog(watchdog);
+
+        int exitCode;
+        try {
+            exitCode = executor.execute(cmd);
+        } catch (ExecuteException e) {
+            exitCode = e.getExitValue();
         }
+
+        String out = stdout.toString(StandardCharsets.UTF_8);
+        String err = stderr.toString(StandardCharsets.UTF_8);
+        
+        boolean timedOut = watchdog.killedProcess();
+
+        return new CommandResult(exitCode, out, err, timedOut);
     }
 }
