@@ -1,3 +1,4 @@
-File touchFile = new File( basedir, "target/touch.txt" );
+File dumpFile = new File(basedir, "target/dump.sql")
 
-assert touchFile.isFile()
+assert dumpFile.isFile() : "dump.sql should have been created in target/"
+assert dumpFile.length() > 0 : "dump.sql should not be empty"

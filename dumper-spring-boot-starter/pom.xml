@@ -6,24 +6,18 @@
     <parent>
         <groupId>dev.vinyard.dumpanddumper</groupId>
         <artifactId>dump-and-dumper</artifactId>
-        <version>1.0</version>
+        <version>1.0.1</version>
     </parent>
 
     <modelVersion>4.0.0</modelVersion>
     <groupId>dev.vinyard.dumpanddumper.starter</groupId>
-    <artifactId>dumper-springboot-starter</artifactId>
+    <artifactId>dumper-spring-boot-starter</artifactId>
     <name>${project.artifactId}</name>
     
     <dependencies>
         <dependency>
             <groupId>dev.vinyard.dumpanddumper.autoconfigure</groupId>
             <artifactId>dumper-spring-boot-autoconfigure</artifactId>
-            <version>${project.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>dev.vinyard.dumpanddumper.core</groupId>
-            <artifactId>dumper-spring-boot-core</artifactId>
             <version>${project.version}</version>
         </dependency>
 

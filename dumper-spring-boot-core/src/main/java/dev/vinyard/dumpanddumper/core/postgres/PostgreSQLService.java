@@ -36,7 +36,6 @@ import java.util.*;
  * @see PostgreSQLProperties
  * @see CommandService
  */
-@Slf4j
 public class PostgreSQLService extends DumpService {
 
     private final PostgreSQLProperties properties;

@@ -62,7 +62,6 @@ dumper-springboot-starter
 │   └── dumper-spring-boot-core
 │       ├── commons-exec
 │       ├── commons-lang3
-│       └── pf4j
 └── spring-boot-starter
 ```
 

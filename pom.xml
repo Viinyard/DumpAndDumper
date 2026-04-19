@@ -6,7 +6,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>dev.vinyard.dumpanddumper</groupId>
   <artifactId>dump-and-dumper</artifactId>
-  <version>1.0</version>
+  <version>1.0.1</version>
   <packaging>pom</packaging>
 
   <name>${project.artifactId}</name>
@@ -16,7 +16,7 @@
   <licenses>
     <license>
       <name>The Apache Software Licence, Version 2.0</name>
-      <url>http://www.apache.org/licenses/LICENSE-2.0.txt</url>
+      <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
     </license>
   </licenses>
 
@@ -30,9 +30,9 @@
   </developers>
 
   <scm>
-    <connection>scm:git:git://github.com/Viinyard/blueprinter.git</connection>
-    <developerConnection>scm:git:ssh://github.com:Viinyard/blueprinter.git</developerConnection>
-    <url>http://github.com/Viinyard/blueprinter/tree/master</url>
+    <connection>scm:git:git://github.com/Viinyard/DumpAndDumper.git</connection>
+    <developerConnection>scm:git:ssh://github.com:Viinyard/DumpAndDumper.git</developerConnection>
+    <url>http://github.com/Viinyard/DumpAndDumper/tree/master</url>
   </scm>
 
   <properties>
@@ -42,14 +42,14 @@
     <spring-boot-dependencies.version>4.0.0</spring-boot-dependencies.version>
     <maven-compiler-plugin.version>3.14.1</maven-compiler-plugin.version>
     <commons-exec.version>1.6.0</commons-exec.version>
-    <pf4j.version>3.15.0</pf4j.version>
-    <spring-boot-maven-plugin.version>4.0.5</spring-boot-maven-plugin.version>
+    <jspecify.version>1.0.0</jspecify.version>
+    <slf4j-api.version>2.0.17</slf4j-api.version>
   </properties>
   
   <modules>
     <module>dumper-spring-boot-core</module>
     <module>dumper-spring-boot-autoconfigure</module>
-    <module>dumper-springboot-starter</module>
+    <module>dumper-spring-boot-starter</module>
     <module>dumper-maven-plugin</module>
   </modules>
 
@@ -61,6 +61,14 @@
         <type>pom</type>
         <version>${spring-boot-dependencies.version}</version>
         <scope>import</scope>
+      </dependency>
+
+      <!-- Source: https://mvnrepository.com/artifact/org.slf4j/slf4j-api -->
+      <dependency>
+        <groupId>org.slf4j</groupId>
+        <artifactId>slf4j-api</artifactId>
+        <version>${slf4j-api.version}</version>
+        <scope>compile</scope>
       </dependency>
 
       <!-- Source: https://mvnrepository.com/artifact/org.apache.commons/commons-lang3 -->
@@ -75,6 +83,14 @@
         <artifactId>commons-exec</artifactId>
         <version>${commons-exec.version}</version>
       </dependency>
+
+      <!-- Source: https://mvnrepository.com/artifact/org.jspecify/jspecify -->
+      <dependency>
+        <groupId>org.jspecify</groupId>
+        <artifactId>jspecify</artifactId>
+        <version>${jspecify.version}</version>
+        <scope>compile</scope>
+      </dependency>
     </dependencies>
   </dependencyManagement>
 
@@ -86,17 +102,9 @@
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-compiler-plugin</artifactId>
           <configuration>
-            <source>${java.version}</source>
-            <target>${java.version}</target>
+            <release>${maven.compiler.release}</release>
           </configuration>
           <version>${maven-compiler-plugin.version}</version>
-        </plugin>
-
-        <!-- Source: https://mvnrepository.com/artifact/org.springframework.boot/spring-boot-maven-plugin -->
-        <plugin>
-          <groupId>org.springframework.boot</groupId>
-          <artifactId>spring-boot-maven-plugin</artifactId>
-          <version>${spring-boot-dependencies.version}</version>
         </plugin>
       </plugins>
     </pluginManagement>

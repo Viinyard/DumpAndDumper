@@ -1,13 +1,14 @@
 package dev.vinyard.dumpanddumper.core;
 
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.exec.*;
+import org.jspecify.annotations.NonNull;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Map;
+import java.util.Optional;
 
 /**
  * Low-level service that spawns an external process and captures its output.
@@ -20,7 +21,6 @@ import java.util.Map;
  * @author vinyard
  * @see DumpService
  */
-@Slf4j
 public class CommandService {
 
     /**
@@ -65,7 +65,7 @@ public class CommandService {
      * @return the result of the execution including exit code, output streams and timeout flag
      * @throws IOException if the process cannot be started
      */
-    public CommandResult run(Duration timeout, Map<String, String> environment, String executable, String... args) throws IOException {
+    public CommandResult run(Duration timeout, Map<String, String> environment, @NonNull String executable, String... args) throws IOException {
         CommandLine cmd = new CommandLine(executable);
         cmd.addArguments(args, false);
 
@@ -76,8 +76,11 @@ public class CommandService {
         DefaultExecutor executor = DefaultExecutor.builder().get();
         executor.setStreamHandler(streamHandler);
 
-        ExecuteWatchdog watchdog = ExecuteWatchdog.builder().setTimeout(timeout).get();
-        executor.setWatchdog(watchdog);
+        Optional<ExecuteWatchdog> executeWatchdog = Optional.ofNullable(timeout)
+                .map(ExecuteWatchdog.builder()::setTimeout)
+                .map(ExecuteWatchdog.Builder::get);
+        
+        executeWatchdog.ifPresent(executor::setWatchdog);
 
         int exitCode;
         try {
@@ -89,7 +92,7 @@ public class CommandService {
         String out = stdout.toString(StandardCharsets.UTF_8);
         String err = stderr.toString(StandardCharsets.UTF_8);
         
-        boolean timedOut = watchdog.killedProcess();
+        boolean timedOut = executeWatchdog.map(ExecuteWatchdog::killedProcess).orElse(false);
 
         return new CommandResult(exitCode, out, err, timedOut);
     }

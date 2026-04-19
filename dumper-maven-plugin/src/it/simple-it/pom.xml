@@ -7,10 +7,14 @@
   <artifactId>simple-it</artifactId>
   <version>1.0-SNAPSHOT</version>
 
-  <description>A simple IT verifying the basic use case.</description>
+  <description>Integration test that runs the dump and package-dump goals against a real PostgreSQL instance.</description>
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <dumper.host>localhost</dumper.host>
+    <dumper.port>5432</dumper.port>
+    <dumper.username>postgres</dumper.username>
+    <dumper.password>postgres</dumper.password>
   </properties>
 
   <build>
@@ -19,12 +23,27 @@
         <groupId>@project.groupId@</groupId>
         <artifactId>@project.artifactId@</artifactId>
         <version>@project.version@</version>
+        <configuration>
+          <host>${dumper.host}</host>
+          <port>${dumper.port}</port>
+          <username>${dumper.username}</username>
+          <password>${dumper.password}</password>
+          <outputFile>dump.sql</outputFile>
+          <artifactType>sql</artifactType>
+        </configuration>
         <executions>
+          
           <execution>
-            <id>touch</id>
-            <phase>validate</phase>
+            <id>dump</id>
             <goals>
-              <goal>touch</goal>
+              <goal>dump</goal>
+            </goals>
+          </execution>
+          
+          <execution>
+            <id>package-dump</id>
+            <goals>
+              <goal>package-dump</goal>
             </goals>
           </execution>
         </executions>
