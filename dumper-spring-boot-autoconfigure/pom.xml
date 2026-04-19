@@ -9,7 +9,6 @@
     </parent>
 
     <modelVersion>4.0.0</modelVersion>
-    <groupId>dev.vinyard.dumpanddumper.autoconfigure</groupId>
     <artifactId>dumper-spring-boot-autoconfigure</artifactId>
     <name>${project.artifactId}</name>
 
@@ -24,6 +23,7 @@
                         <path>
                             <groupId>org.springframework.boot</groupId>
                             <artifactId>spring-boot-configuration-processor</artifactId>
+                            <version>${spring-boot-dependencies.version}</version>
                         </path>
                     </annotationProcessorPaths>
                 </configuration>
@@ -33,7 +33,7 @@
 
     <dependencies>
         <dependency>
-            <groupId>dev.vinyard.dumpanddumper.core</groupId>
+            <groupId>dev.vinyard.dumpanddumper</groupId>
             <artifactId>dumper-spring-boot-core</artifactId>
             <version>${project.version}</version>
         </dependency>

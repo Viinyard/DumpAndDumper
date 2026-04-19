@@ -2,6 +2,7 @@ package dev.vinyard.dumpanddumper.core.postgres;
 
 import lombok.Getter;
 import lombok.Setter;
+import org.springframework.boot.context.properties.ConfigurationProperties;
 
 import java.time.Duration;
 
@@ -17,6 +18,7 @@ import java.time.Duration;
  */
 @Getter
 @Setter
+@ConfigurationProperties(prefix = "dumper.postgres")
 public class PostgreSQLProperties {
 
     /**

@@ -3,7 +3,6 @@ package dev.vinyard.dumpanddumper.core.postgres;
 import dev.vinyard.dumpanddumper.core.ArgumentBuilder;
 import dev.vinyard.dumpanddumper.core.CommandService;
 import dev.vinyard.dumpanddumper.core.DumpService;
-import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
 import java.util.*;
