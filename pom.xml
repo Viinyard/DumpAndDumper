@@ -6,7 +6,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>dev.vinyard.dumpanddumper</groupId>
   <artifactId>dump-and-dumper</artifactId>
-  <version>1.0.1</version>
+  <version>1.0.2</version>
   <packaging>pom</packaging>
 
   <name>${project.artifactId}</name>
@@ -53,6 +53,8 @@
     <module>dumper-spring-boot-autoconfigure</module>
     <module>dumper-spring-boot-starter</module>
     <module>dumper-maven-plugin</module>
+    <module>dump-maven-archetype</module>
+    <module>restore-maven-archetype</module>
   </modules>
 
   <dependencyManagement>

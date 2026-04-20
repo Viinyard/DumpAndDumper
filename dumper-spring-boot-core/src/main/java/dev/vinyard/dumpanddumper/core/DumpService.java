@@ -4,7 +4,8 @@ import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.time.Duration;
-import java.util.*;
+import java.util.List;
+import java.util.Map;
 
 /**
  * Abstract base class for database dump services.
@@ -15,7 +16,7 @@ import java.util.*;
  * provide the command-line arguments and environment variables specific to
  * the target database system.</p>
  *
- * <p>The {@link #dump()} template method follows the
+ * <p>The {@link #execute()} template method follows the
  * <em>Template Method</em> pattern: it calls {@link #buildArguments()} and
  * {@link #buildEnvironment()}, runs the executable, and logs the outcome.</p>
  *
@@ -62,10 +63,10 @@ public abstract class DumpService {
      * the appropriate level (info on success, error on failure or timeout).</p>
      *
      * @return the {@link CommandService.CommandResult} containing exit code,
-     *         stdout, stderr, and timeout status
+     * stdout, stderr, and timeout status
      * @throws IOException if the process cannot be started
      */
-    public CommandService.CommandResult dump() throws IOException {
+    public CommandService.CommandResult execute() throws IOException {
         List<String> args = buildArguments();
         Map<String, String> env = buildEnvironment();
 
@@ -86,6 +87,10 @@ public abstract class DumpService {
 
         if (result.timedOut()) {
             log.error("{} was killed after timeout of {}", executable, timeout);
+        }
+
+        if (!result.stderr().isBlank()) {
+            log.info("{} stderr:\n{}", executable, result.stderr());
         }
 
         return result;

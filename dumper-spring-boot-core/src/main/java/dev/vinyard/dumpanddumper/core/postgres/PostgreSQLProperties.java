@@ -7,14 +7,15 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import java.time.Duration;
 
 /**
- * Configuration properties for the PostgreSQL {@code pg_dumpall} command.
+ * Configuration properties for the PostgreSQL {@code pg_dumpall} and {@code psql} commands.
  *
- * <p>Each property maps to a {@code pg_dumpall} command-line option or
+ * <p>Each property maps to a {@code pg_dumpall} / {@code psql} command-line option or
  * environment variable. Sensible defaults are provided so that only the
  * properties relevant to a specific deployment need to be overridden.</p>
  *
  * @author vinyard
- * @see PostgreSQLService
+ * @see PostgreSQLDumpService
+ * @see PostgreSQLRestoreService
  */
 @Getter
 @Setter
@@ -45,6 +46,11 @@ public class PostgreSQLProperties {
      * Output file path for the dump.
      */
     private String outputFile = "dump.bak";
+
+    /**
+     * Input file path for the restore (used by {@code psql --file}).
+     */
+    private String inputFile = "dump.bak";
 
     /**
      * Maximum duration before the command is killed.

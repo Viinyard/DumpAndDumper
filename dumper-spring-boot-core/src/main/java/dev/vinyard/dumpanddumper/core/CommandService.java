@@ -2,6 +2,7 @@ package dev.vinyard.dumpanddumper.core;
 
 import org.apache.commons.exec.*;
 import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.Nullable;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -65,7 +66,7 @@ public class CommandService {
      * @return the result of the execution including exit code, output streams and timeout flag
      * @throws IOException if the process cannot be started
      */
-    public CommandResult run(Duration timeout, Map<String, String> environment, @NonNull String executable, String... args) throws IOException {
+    public CommandResult run(Duration timeout, @Nullable Map<String, String> environment, @NonNull String executable, String... args) throws IOException {
         CommandLine cmd = new CommandLine(executable);
         cmd.addArguments(args, false);
 

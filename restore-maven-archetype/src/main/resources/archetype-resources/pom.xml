@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>${groupId}</groupId>
+  <artifactId>${artifactId}</artifactId>
+  <version>${version}</version>
+  <packaging>restore</packaging>
+
+  <name>${artifactId}</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <dumper-maven-plugin.version>@project.version@</dumper-maven-plugin.version>
+    <maven-dependency-plugin.version>3.10.0</maven-dependency-plugin.version>
+    <dump-filename>dump.sql</dump-filename>
+    <dumper.host>localhost</dumper.host>
+    <dumper.port>5432</dumper.port>
+    <dumper.username>postgres</dumper.username>
+    <dumper.password>postgres</dumper.password>
+  </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>${maven-dependency-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>copy-dump</id>
+            <phase>process-resources</phase>
+            <goals>
+              <goal>copy</goal>
+            </goals>
+            <configuration>
+              <artifactItems>
+                <artifactItem>
+                  <groupId>${dump-groupId}</groupId>
+                  <artifactId>${dump-artifactId}</artifactId>
+                  <version>${dump-version}</version>
+                  <type>sql</type>
+                  <outputDirectory>${project.build.directory}</outputDirectory>
+                  <destFileName>${dump-filename}</destFileName>
+                </artifactItem>
+              </artifactItems>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <plugin>
+        <groupId>dev.vinyard.dumpanddumper</groupId>
+        <artifactId>dumper-maven-plugin</artifactId>
+        <version>${dumper-maven-plugin.version}</version>
+        <extensions>true</extensions>
+        <executions>
+          <execution>
+            <goals>
+              <goal>restore</goal>
+            </goals>
+            <configuration>
+              <inputFile>${dump-filename}</inputFile>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>localhost</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+        <dumper.host>localhost</dumper.host>
+        <dumper.port>5432</dumper.port>
+        <dumper.username>postgres</dumper.username>
+        <dumper.password>postgres</dumper.password>
+      </properties>
+    </profile>
+
+    <profile>
+      <id>remote</id>
+      <properties>
+        <dumper.host>127.0.0.1</dumper.host>
+        <dumper.port>5432</dumper.port>
+        <dumper.username>postgres</dumper.username>
+        <dumper.password>postgres</dumper.password>
+      </properties>
+    </profile>
+  </profiles>
+</project>

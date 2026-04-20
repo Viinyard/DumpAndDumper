@@ -5,6 +5,7 @@ import dev.vinyard.dumpanddumper.core.CommandService;
 import dev.vinyard.dumpanddumper.core.DumpService;
 import org.apache.commons.lang3.StringUtils;
 
+import java.io.IOException;
 import java.util.*;
 
 /**
@@ -27,7 +28,7 @@ import java.util.*;
  * props.setPassword("secret");
  *
  * PostgreSQLService service = new PostgreSQLService(cmd, props);
- * CommandService.CommandResult result = service.dump();
+ * CommandService.CommandResult result = service.execute();
  * }</pre>
  *
  * @author vinyard
@@ -35,7 +36,7 @@ import java.util.*;
  * @see PostgreSQLProperties
  * @see CommandService
  */
-public class PostgreSQLService extends DumpService {
+public class PostgreSQLDumpService extends DumpService {
 
     private final PostgreSQLProperties properties;
 
@@ -46,9 +47,23 @@ public class PostgreSQLService extends DumpService {
      * @param properties     the PostgreSQL connection and dump configuration properties
      * @throws NullPointerException if {@code commandService} or {@code properties} is {@code null}
      */
-    public PostgreSQLService(CommandService commandService, PostgreSQLProperties properties) {
+    public PostgreSQLDumpService(CommandService commandService, PostgreSQLProperties properties) {
         super("pg_dumpall", commandService, Objects.requireNonNull(properties, "properties must not be null").getTimeout());
         this.properties = properties;
+    }
+
+    /**
+     * Dump the PostgreSQL cluster.
+     *
+     * <p>This is a semantic alias for {@link #execute()} that makes the intent
+     * clearer when working with a dump service.</p>
+     *
+     * @return the {@link CommandService.CommandResult} containing exit code,
+     *         stdout, stderr, and timeout status
+     * @throws IOException if the process cannot be started
+     */
+    public CommandService.CommandResult dump() throws IOException {
+        return execute();
     }
 
     /**

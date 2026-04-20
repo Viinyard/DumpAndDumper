@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>${groupId}</groupId>
+  <artifactId>${artifactId}</artifactId>
+  <version>${version}</version>
+  <packaging>dump</packaging>
+
+  <name>${artifactId}</name>
+
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven-install-plugin.version>3.1.4</maven-install-plugin.version>
+    <maven-deploy-plugin.version>3.1.4</maven-deploy-plugin.version>
+    <dumper-maven-plugin.version>@project.version@</dumper-maven-plugin.version>
+
+    <dumper.clean>true</dumper.clean>
+    <dumper.globalsOnly>false</dumper.globalsOnly>
+    <dumper.ifExists>false</dumper.ifExists>
+    <dumper.inserts>false</dumper.inserts>
+    <dumper.noOwner>false</dumper.noOwner>
+    <dumper.noPrivileges>false</dumper.noPrivileges>
+    <dumper.outputDir>${project.build.directory}</dumper.outputDir>
+    <dumper.outputFile>dump.sql</dumper.outputFile>
+    <dumper.host>localhost</dumper.host>
+    <dumper.port>5432</dumper.port>
+    <dumper.username>postgres</dumper.username>
+    <dumper.password>postgres</dumper.password>
+    <dumper.rolesOnly>false</dumper.rolesOnly>
+    <dumper.tablespacesOnly>false</dumper.tablespacesOnly>
+  </properties>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-install-plugin</artifactId>
+        <version>${maven-install-plugin.version}</version>
+      </plugin>
+
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-deploy-plugin</artifactId>
+        <version>${maven-deploy-plugin.version}</version>
+      </plugin>
+
+      <!-- Plugin personnalisé pour votre packaging dump -->
+      <plugin>
+        <groupId>dev.vinyard.dumpanddumper</groupId>
+        <artifactId>dumper-maven-plugin</artifactId>
+        <version>${dumper-maven-plugin.version}</version>
+        <extensions>true</extensions>
+        <configuration>
+          <clean>${dumper.clean}</clean>
+          <globalsOnly>${dumper.globalsOnly}</globalsOnly>
+          <host>${dumper.host}</host>
+          <ifExists>${dumper.ifExists}</ifExists>
+          <inserts>${dumper.inserts}</inserts>
+          <noOwner>${dumper.noOwner}</noOwner>
+          <noPrivileges>${dumper.noPrivileges}</noPrivileges>
+          <outputDirectory>${dumper.outputDir}</outputDirectory>
+          <outputFile>${dumper.outputFile}</outputFile>
+          <password>${dumper.password}</password>
+          <port>${dumper.port}</port>
+          <rolesOnly>${dumper.rolesOnly}</rolesOnly>
+          <tablespacesOnly>${dumper.tablespacesOnly}</tablespacesOnly>
+          <username>${dumper.username}</username>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>localhost</id>
+      <activation>
+        <activeByDefault>true</activeByDefault>
+      </activation>
+      <properties>
+        <dumper.host>localhost</dumper.host>
+        <dumper.port>5432</dumper.port>
+        <dumper.username>postgres</dumper.username>
+        <dumper.password>postgres</dumper.password>
+      </properties>
+    </profile>
+
+    <profile>
+      <id>remote</id>
+      <properties>
+        <dumper.host>127.0.0.1</dumper.host>
+        <dumper.port>5432</dumper.port>
+        <dumper.username>postgres</dumper.username>
+        <dumper.password>postgres</dumper.password>
+      </properties>
+    </profile>
+  </profiles>
+</project>

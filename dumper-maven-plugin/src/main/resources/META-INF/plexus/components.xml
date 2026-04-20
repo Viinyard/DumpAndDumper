@@ -31,6 +31,33 @@
                 <includesDependencies>false</includesDependencies>
             </configuration>
         </component>
+        <component>
+            <role>org.apache.maven.lifecycle.mapping.LifecycleMapping</role>
+            <role-hint>restore</role-hint>
+            <implementation>org.apache.maven.lifecycle.mapping.DefaultLifecycleMapping</implementation>
+            <configuration>
+                <lifecycles>
+                    <lifecycle>
+                        <id>default</id>
+                        <phases>
+                            <validate/>
+                        </phases>
+                    </lifecycle>
+                </lifecycles>
+            </configuration>
+        </component>
+        <component>
+            <role>org.apache.maven.artifact.handler.ArtifactHandler</role>
+            <role-hint>restore</role-hint>
+            <implementation>org.apache.maven.artifact.handler.DefaultArtifactHandler</implementation>
+            <configuration>
+                <type>restore</type>
+                <extension>pom</extension>
+                <language>none</language>
+                <addedToClasspath>false</addedToClasspath>
+                <includesDependencies>false</includesDependencies>
+            </configuration>
+        </component>
     </components>
 </component-set>
 

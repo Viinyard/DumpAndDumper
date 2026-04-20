@@ -6,9 +6,7 @@ import org.apache.maven.plugins.annotations.LifecyclePhase;
 import org.apache.maven.plugins.annotations.Mojo;
 import org.apache.maven.plugins.annotations.Parameter;
 import org.apache.maven.project.MavenProject;
-import org.apache.maven.project.MavenProjectHelper;
 
-import javax.inject.Inject;
 import java.io.File;
 
 /**
@@ -23,8 +21,6 @@ public class PackageDumpMojo extends AbstractMojo {
     @Parameter(defaultValue = "${project}", readonly = true, required = true)
     private MavenProject project;
 
-    @Inject
-    private MavenProjectHelper projectHelper;
 
     /**
      * Output directory where the dump file was generated.
@@ -41,7 +37,7 @@ public class PackageDumpMojo extends AbstractMojo {
     /**
      * The artifact type/extension for the dump file.
      */
-    @Parameter(defaultValue = "sql", property = "dumper.artifactType")
+    @Parameter(defaultValue = "dump", property = "dumper.artifactType")
     private String artifactType;
 
     @Override
@@ -55,7 +51,7 @@ public class PackageDumpMojo extends AbstractMojo {
 
         getLog().info("Setting dump file as main artifact: " + dumpFile.getAbsolutePath());
 
-        // Set the dump file as the main artifact of the project
+        // Set the dump file directly on the main project artifact
         project.getArtifact().setFile(dumpFile);
 
         getLog().info("Artifact set successfully. Type: " + artifactType + ", File: " + dumpFile.getName());

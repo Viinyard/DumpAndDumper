@@ -3,6 +3,7 @@ package dev.vinyard.dumpanddumper;
 import dev.vinyard.dumpanddumper.autoconfigure.DumperAutoConfiguration;
 import dev.vinyard.dumpanddumper.core.CommandService;
 import dev.vinyard.dumpanddumper.core.DumpService;
+import dev.vinyard.dumpanddumper.core.postgres.PostgreSQLDumpService;
 import dev.vinyard.dumpanddumper.core.postgres.PostgreSQLProperties;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
@@ -22,7 +23,7 @@ import java.nio.file.Path;
 
 /**
  * Goal that generates a database dump by booting a minimal Spring context
- * and invoking {@link DumpService#dump()}.
+ * and invoking {@link DumpService#execute()}.
  *
  * <p>Bound to the {@code compile} phase by default so the dump file is
  * produced as if it were compiled output.</p>
@@ -92,8 +93,8 @@ public class DumperMojo extends AbstractMojo {
                 })
                 .run()) {
 
-            DumpService dumpService = ctx.getBean(DumpService.class);
-            CommandService.CommandResult result = dumpService.dump();
+            PostgreSQLDumpService postgreSQLDumpService = ctx.getBean(PostgreSQLDumpService.class);
+            CommandService.CommandResult result = postgreSQLDumpService.execute();
 
             if (result.timedOut()) {
                 throw new MojoExecutionException("Dump command timed out.");
