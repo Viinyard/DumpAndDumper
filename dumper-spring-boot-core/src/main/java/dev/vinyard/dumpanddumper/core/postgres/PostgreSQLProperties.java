@@ -17,8 +17,6 @@ import java.time.Duration;
  * @see PostgreSQLDumpService
  * @see PostgreSQLRestoreService
  */
-@Getter
-@Setter
 @ConfigurationProperties(prefix = "dumper.postgres")
 public class PostgreSQLProperties {
 
@@ -101,5 +99,133 @@ public class PostgreSQLProperties {
      * Additional raw arguments to pass to pg_dumpall.
      */
     private String[] extraArgs = {};
+
+    public String getHost() {
+        return host;
+    }
+
+    public void setHost(String host) {
+        this.host = host;
+    }
+
+    public int getPort() {
+        return port;
+    }
+
+    public void setPort(int port) {
+        this.port = port;
+    }
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
+    public String getOutputFile() {
+        return outputFile;
+    }
+
+    public void setOutputFile(String outputFile) {
+        this.outputFile = outputFile;
+    }
+
+    public String getInputFile() {
+        return inputFile;
+    }
+
+    public void setInputFile(String inputFile) {
+        this.inputFile = inputFile;
+    }
+
+    public Duration getTimeout() {
+        return timeout;
+    }
+
+    public void setTimeout(Duration timeout) {
+        this.timeout = timeout;
+    }
+
+    public boolean isGlobalsOnly() {
+        return globalsOnly;
+    }
+
+    public void setGlobalsOnly(boolean globalsOnly) {
+        this.globalsOnly = globalsOnly;
+    }
+
+    public boolean isRolesOnly() {
+        return rolesOnly;
+    }
+
+    public void setRolesOnly(boolean rolesOnly) {
+        this.rolesOnly = rolesOnly;
+    }
+
+    public boolean isTablespacesOnly() {
+        return tablespacesOnly;
+    }
+
+    public void setTablespacesOnly(boolean tablespacesOnly) {
+        this.tablespacesOnly = tablespacesOnly;
+    }
+
+    public boolean isNoPrivileges() {
+        return noPrivileges;
+    }
+
+    public void setNoPrivileges(boolean noPrivileges) {
+        this.noPrivileges = noPrivileges;
+    }
+
+    public boolean isNoOwner() {
+        return noOwner;
+    }
+
+    public void setNoOwner(boolean noOwner) {
+        this.noOwner = noOwner;
+    }
+
+    public boolean isClean() {
+        return clean;
+    }
+
+    public void setClean(boolean clean) {
+        this.clean = clean;
+    }
+
+    public boolean isIfExists() {
+        return ifExists;
+    }
+
+    public void setIfExists(boolean ifExists) {
+        this.ifExists = ifExists;
+    }
+
+    public boolean isInserts() {
+        return inserts;
+    }
+
+    public void setInserts(boolean inserts) {
+        this.inserts = inserts;
+    }
+
+    public String[] getExtraArgs() {
+        return extraArgs;
+    }
+
+    public void setExtraArgs(String[] extraArgs) {
+        this.extraArgs = extraArgs;
+    }
 }
 
