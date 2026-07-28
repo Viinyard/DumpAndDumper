@@ -41,6 +41,11 @@ public class PostgreSQLProperties {
     private String password = "postgres";
 
     /**
+     * PostgreSQL database to connect to.
+     */
+    private String database = "postgres";
+
+    /**
      * Output file path for the dump.
      */
     private String outputFile = "dump.bak";
@@ -130,6 +135,14 @@ public class PostgreSQLProperties {
 
     public void setPassword(String password) {
         this.password = password;
+    }
+
+    public String getDatabase() {
+        return database;
+    }
+
+    public void setDatabase(String database) {
+        this.database = database;
     }
 
     public String getOutputFile() {
@@ -228,4 +241,3 @@ public class PostgreSQLProperties {
         this.extraArgs = extraArgs;
     }
 }
-

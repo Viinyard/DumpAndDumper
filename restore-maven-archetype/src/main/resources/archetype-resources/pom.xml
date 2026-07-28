@@ -21,6 +21,7 @@
     <dumper.port>5432</dumper.port>
     <dumper.username>postgres</dumper.username>
     <dumper.password>postgres</dumper.password>
+    <dumper.database>postgres</dumper.database>
   </properties>
 
   <build>
@@ -82,6 +83,7 @@
         <dumper.port>5432</dumper.port>
         <dumper.username>postgres</dumper.username>
         <dumper.password>postgres</dumper.password>
+        <dumper.database>postgres</dumper.database>
       </properties>
     </profile>
 
@@ -92,6 +94,7 @@
         <dumper.port>5432</dumper.port>
         <dumper.username>postgres</dumper.username>
         <dumper.password>postgres</dumper.password>
+        <dumper.database>postgres</dumper.database>
       </properties>
     </profile>
   </profiles>

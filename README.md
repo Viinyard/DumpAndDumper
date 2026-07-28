@@ -173,6 +173,7 @@ dumper.postgres.host=localhost
 dumper.postgres.port=5432
 dumper.postgres.username=postgres
 dumper.postgres.password=postgres
+dumper.postgres.database=postgres
 dumper.postgres.output-file=dump.sql
 dumper.postgres.input-file=dump.sql
 dumper.postgres.clean=true
@@ -185,6 +186,7 @@ dumper.postgres.if-exists=true
 | `dumper.postgres.port` | `int` | `5432` | PostgreSQL server port |
 | `dumper.postgres.username` | `String` | `postgres` | PostgreSQL username |
 | `dumper.postgres.password` | `String` | `postgres` | Password (passed via `PGPASSWORD`) |
+| `dumper.postgres.database` | `String` | `postgres` | Database name used by `psql -d` during restore |
 | `dumper.postgres.output-file` | `String` | `dump.bak` | Output file path for the dump (`pg_dumpall --file`) |
 | `dumper.postgres.input-file` | `String` | `dump.bak` | Input file path for the restore (`psql --file`) |
 | `dumper.postgres.timeout` | `Duration` | `null` | Maximum duration before the command is killed |
@@ -316,6 +318,7 @@ Available parameters (all can be set as Maven properties with the `dumper.*` pre
 | `port` | `dumper.port` | `5432` | PostgreSQL port |
 | `username` | `dumper.username` | `postgres` | PostgreSQL username |
 | `password` | `dumper.password` | `postgres` | PostgreSQL password |
+| `database` | `dumper.database` | `postgres` | Database name used with `psql -d` |
 | `clean` | `dumper.clean` | `false` | Add DROP before CREATE |
 | `ifExists` | `dumper.ifExists` | `false` | Use IF EXISTS when dropping |
 | `globalsOnly` | `dumper.globalsOnly` | `false` | Dump only globals |
@@ -416,6 +419,7 @@ Configure the dump coordinates in the `pom.xml` properties:
     <dumper.port>5432</dumper.port>
     <dumper.username>postgres</dumper.username>
     <dumper.password>postgres</dumper.password>
+    <dumper.database>postgres</dumper.database>
 </properties>
 ```
 

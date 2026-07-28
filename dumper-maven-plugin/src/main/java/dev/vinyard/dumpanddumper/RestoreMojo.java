@@ -68,6 +68,12 @@ public class RestoreMojo extends AbstractMojo {
     @Parameter(defaultValue = "postgres", property = "dumper.password")
     private String password;
 
+    /**
+     * PostgreSQL database to connect to during restore.
+     */
+    @Parameter(defaultValue = "postgres", property = "dumper.database")
+    private String database;
+
     @Override
     public void execute() throws MojoExecutionException {
         Path dumpPath = outputDirectory.toPath().resolve(inputFile);
@@ -119,8 +125,8 @@ public class RestoreMojo extends AbstractMojo {
         props.setPort(port);
         props.setUsername(username);
         props.setPassword(password);
+        props.setDatabase(database);
         props.setInputFile(dumpPath.toAbsolutePath().toString());
         return props;
     }
 }
-

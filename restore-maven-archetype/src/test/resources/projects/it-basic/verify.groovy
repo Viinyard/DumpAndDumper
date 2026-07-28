@@ -35,10 +35,10 @@ assert content.contains("<id>copy-dump</id>") : "copy-dump execution should be p
 assert content.contains("<dumper.host>localhost</dumper.host>") : "default host should be 'localhost'"
 assert content.contains("<dumper.port>5432</dumper.port>") : "default port should be '5432'"
 assert content.contains("<dumper.username>postgres</dumper.username>") : "default username should be 'postgres'"
+assert content.contains("<dumper.database>postgres</dumper.database>") : "default database should be 'postgres'"
 
 // Check profiles
 assert content.contains("<id>localhost</id>") : "profile 'localhost' should exist"
 assert content.contains("<id>remote</id>") : "profile 'remote' should exist"
 
 return true
-

@@ -71,7 +71,7 @@ public class PostgreSQLRestoreService extends DumpService {
      * Builds the list of command-line arguments to pass to {@code psql}.
      *
      * <p>Mandatory arguments ({@code --host}, {@code --port}) are always present.
-     * Optional arguments ({@code --username}, {@code --file}) are included only
+     * Optional arguments ({@code --username}, {@code -d}, {@code --file}) are included only
      * when the corresponding property has a non-blank value. Boolean flags
      * ({@code --single-transaction}, {@code --set ON_ERROR_STOP=on}) are appended
      * conditionally based on their property values. Any additional raw arguments
@@ -86,6 +86,7 @@ public class PostgreSQLRestoreService extends DumpService {
                 .addMandatory("--host", properties.getHost())
                 .addMandatory("--port", String.valueOf(properties.getPort()))
                 .addOptional("--username", properties.getUsername())
+                .addOptional("-d", properties.getDatabase())
                 .addFlag("--no-password")
                 .addOptional("--file", properties.getInputFile())
                 .addAll(properties.getExtraArgs())
